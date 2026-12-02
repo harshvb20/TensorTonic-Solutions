@@ -12,4 +12,4 @@ def vector_norms(v: list) -> np.ndarray:
         if a > linf:
             linf = a
 
-    return np.array([l1, l2 ** 0.5, linf], dtype=np.float64)
+    return np.asarray([l1, l2 ** 0.5, linf], dtype=np.float64)

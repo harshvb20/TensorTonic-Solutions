@@ -1,12 +1,15 @@
 import numpy as np
 
 def vector_norms(v: list) -> np.ndarray:
-    arr = np.asarray(v, dtype=np.float64)
+    l1 = 0.0
+    l2 = 0.0
+    linf = 0.0
 
-    np.abs(arr, out=arr)
+    for x in v:
+        a = abs(x)
+        l1 += a
+        l2 += x * x
+        if a > linf:
+            linf = a
 
-    return np.array([
-        np.sum(arr),
-        np.sqrt(np.dot(arr, arr)),
-        np.max(arr)
-    ], dtype=np.float64)
+    return np.array([l1, l2 ** 0.5, linf], dtype=np.float64)

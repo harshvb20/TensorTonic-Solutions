@@ -4,4 +4,4 @@ def outer_product(u: list, v: list) -> np.ndarray:
     a=np.asarray(u)
     b=np.asarray(v)
 
-    return (a[:,np.newaxis]*b).astype(np.float64)
+    return (np.outer(a,b)).astype(np.float64)
